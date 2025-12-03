@@ -1,0 +1,21 @@
+from sqlalchemy.orm import Session
+from . import models, schemas
+
+# Product CRUD
+def get_products(db: Session, skip: int = 0, limit: int = 100):
+    return db.query(models.Product).offset(skip).limit(limit).all()
+
+def create_product(db: Session, product: schemas.ProductCreate):
+    db_product = models.Product(**product.dict())
+    db.add(db_product)
+    db.commit()
+    db.refresh(db_product)
+    return db_product
+
+# Contact CRUD
+def create_contact_submission(db: Session, contact: schemas.ContactCreate):
+    db_contact = models.ContactSubmission(**contact.dict())
+    db.add(db_contact)
+    db.commit()
+    db.refresh(db_contact)
+    return db_contact

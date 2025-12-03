@@ -1,0 +1,2593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real Diamond Tools | Industrial Ceramic Diamond Cutters & Abrasives</title>
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/framer-motion@10.16.4/dist/framer-motion.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-primary: #0A2540;
+            --color-primary-light: #1A3A5F;
+            --color-accent: #C87F3A;
+            --color-accent-light: #E09B5B;
+            --color-bg: #FAFBFC;
+            --color-bg-alt: #F4F6F8;
+            --color-text: #1E293B;
+            --color-text-light: #64748B;
+            --color-border: #E2E8F0;
+            --color-white: #FFFFFF;
+            --shadow-sm: 0 1px 3px rgba(10, 37, 64, 0.05);
+            --shadow-md: 0 4px 12px rgba(10, 37, 64, 0.08);
+            --shadow-lg: 0 10px 30px rgba(10, 37, 64, 0.12);
+            --shadow-xl: 0 20px 60px rgba(10, 37, 64, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            line-height: 1.2;
+            color: var(--color-primary);
+        }
+
+        /* Header Styles */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--color-border);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .header.scrolled {
+            box-shadow: var(--shadow-md);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: var(--color-primary);
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .logo:hover {
+            transform: translateY(-2px);
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 800;
+            font-size: 1.1rem;
+            letter-spacing: -1px;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-link {
+            color: var(--color-text);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            position: relative;
+            transition: color 0.3s ease;
+            cursor: pointer;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--color-accent);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--color-accent);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .cta-button {
+            background: var(--color-accent);
+            color: white;
+            padding: 0.75rem 1.75rem;
+            border-radius: 8px;
+            border: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .cta-button:hover {
+            background: var(--color-accent-light);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--color-primary);
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            height: 85vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--color-primary) 0%, #0F3A5F 100%);
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            opacity: 0.15;
+            background-image: url('https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=1600&q=90');
+            background-size: cover;
+            background-position: center;
+            filter: grayscale(100%) contrast(1.2);
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(10, 37, 64, 0.95) 0%, rgba(15, 58, 95, 0.85) 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            color: white;
+            z-index: 2;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(200, 127, 58, 0.2);
+            border: 1px solid rgba(200, 127, 58, 0.4);
+            color: var(--color-accent-light);
+            padding: 0.5rem 1.25rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+            max-width: 800px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.35rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 2.5rem;
+            max-width: 650px;
+            font-weight: 400;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+
+        .btn-primary {
+            background: var(--color-accent);
+            color: white;
+            padding: 1rem 2.25rem;
+            border-radius: 10px;
+            border: none;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(200, 127, 58, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: var(--color-accent-light);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 25px rgba(200, 127, 58, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            color: white;
+            padding: 1rem 2.25rem;
+            border-radius: 10px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.3);
+            transform: translateY(-3px);
+        }
+
+        .hero-features {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            max-width: 900px;
+        }
+
+        .hero-feature {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .hero-feature-icon {
+            width: 8px;
+            height: 8px;
+            background: var(--color-accent);
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(200, 127, 58, 0.5);
+        }
+
+        .hero-feature-text {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 6rem 2rem;
+        }
+
+        .section-alt {
+            background: var(--color-bg-alt);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-badge {
+            display: inline-block;
+            background: rgba(200, 127, 58, 0.1);
+            color: var(--color-accent);
+            padding: 0.5rem 1.25rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .section-title {
+            font-size: 2.75rem;
+            font-weight: 800;
+            color: var(--color-primary);
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: var(--color-text-light);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Why RDT Section */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 16px;
+            border: 1px solid var(--color-border);
+            transition: all 0.3s ease;
+            cursor: default;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--color-accent);
+        }
+
+        .feature-icon {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            font-size: 1.75rem;
+        }
+
+        .feature-title {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            margin-bottom: 0.75rem;
+        }
+
+        .feature-description {
+            color: var(--color-text-light);
+            line-height: 1.7;
+        }
+
+        /* Stats Section */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 3rem;
+            padding: 4rem;
+            background: linear-gradient(135deg, var(--color-primary) 0%, #0F3A5F 100%);
+            border-radius: 20px;
+            box-shadow: var(--shadow-xl);
+        }
+
+        .stat-card {
+            text-align: center;
+            color: white;
+        }
+
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--color-accent-light);
+            margin-bottom: 0.5rem;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .stat-label {
+            font-size: 1.05rem;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 500;
+        }
+
+        /* Products Section */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 3rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--color-border);
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--color-accent);
+        }
+
+        .product-image {
+            height: 350px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-image::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 0%, rgba(10, 37, 64, 0.6) 100%);
+        }
+
+        .product-content {
+            padding: 2.5rem;
+        }
+
+        .product-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            margin-bottom: 1rem;
+        }
+
+        .product-description {
+            color: var(--color-text-light);
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .product-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+        }
+
+        .product-feature-tag {
+            background: var(--color-bg-alt);
+            color: var(--color-text);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            border: 1px solid var(--color-border);
+        }
+
+        .product-btn {
+            background: var(--color-accent);
+            color: white;
+            padding: 0.9rem 2rem;
+            border-radius: 10px;
+            border: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .product-btn:hover {
+            background: var(--color-accent-light);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Gallery Grid */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+        }
+
+        .gallery-item {
+            aspect-ratio: 1;
+            border-radius: 16px;
+            overflow: hidden;
+            cursor: pointer;
+            position: relative;
+            background-size: cover;
+            background-position: center;
+            transition: all 0.3s ease;
+        }
+
+        .gallery-item::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 0%, rgba(10, 37, 64, 0.5) 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+            box-shadow: var(--shadow-xl);
+            z-index: 10;
+        }
+
+        .gallery-item:hover::after {
+            opacity: 1;
+        }
+
+        /* Partners Grid */
+        .partners-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .partner-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 16px;
+            border: 1px solid var(--color-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 140px;
+            transition: all 0.3s ease;
+            cursor: default;
+        }
+
+        .partner-card:hover {
+            border-color: var(--color-accent);
+            box-shadow: var(--shadow-md);
+            transform: translateY(-5px);
+        }
+
+        .partner-logo {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--color-text-light);
+            font-family: 'Outfit', sans-serif;
+        }
+
+        /* FAQ Section */
+        .faq-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: white;
+            border-radius: 12px;
+            border: 1px solid var(--color-border);
+            margin-bottom: 1rem;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .faq-question {
+            padding: 1.75rem 2rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--color-primary);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .faq-question:hover {
+            background: var(--color-bg-alt);
+        }
+
+        .faq-icon {
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+            padding: 0 2rem;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+            padding: 0 2rem 1.75rem;
+        }
+
+        .faq-answer p {
+            color: var(--color-text-light);
+            line-height: 1.7;
+        }
+
+        /* About Timeline */
+        .timeline {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem 0;
+        }
+
+        .timeline-item {
+            display: grid;
+            grid-template-columns: 1fr 80px 1fr;
+            gap: 2rem;
+            margin-bottom: 3rem;
+            align-items: center;
+        }
+
+        .timeline-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            border: 1px solid var(--color-border);
+            transition: all 0.3s ease;
+        }
+
+        .timeline-content:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .timeline-year {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--color-accent);
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .timeline-dot {
+            width: 20px;
+            height: 20px;
+            background: var(--color-accent);
+            border-radius: 50%;
+            position: relative;
+            margin: 0 auto;
+            box-shadow: 0 0 0 8px rgba(200, 127, 58, 0.2);
+        }
+
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--color-border);
+            transform: translateX(-50%);
+            z-index: -1;
+        }
+
+        /* Values Grid */
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .value-card {
+            text-align: center;
+            padding: 2.5rem 1.5rem;
+            background: white;
+            border-radius: 16px;
+            border: 1px solid var(--color-border);
+            transition: all 0.3s ease;
+        }
+
+        .value-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--color-accent);
+        }
+
+        .value-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .value-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            margin-bottom: 0.75rem;
+        }
+
+        .value-description {
+            color: var(--color-text-light);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Contact Form */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 3rem;
+        }
+
+        .contact-form {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            border: 1px solid var(--color-border);
+            box-shadow: var(--shadow-md);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 600;
+            color: var(--color-primary);
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .form-input,
+        .form-textarea {
+            width: 100%;
+            padding: 0.9rem 1.2rem;
+            border: 2px solid var(--color-border);
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-family: 'DM Sans', sans-serif;
+            transition: all 0.3s ease;
+            background: var(--color-bg);
+        }
+
+        .form-input:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--color-accent);
+            background: white;
+            box-shadow: 0 0 0 4px rgba(200, 127, 58, 0.1);
+        }
+
+        .form-textarea {
+            min-height: 140px;
+            resize: vertical;
+        }
+
+        .form-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn-submit {
+            flex: 1;
+            background: var(--color-accent);
+            color: white;
+            padding: 1rem;
+            border-radius: 10px;
+            border: none;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-submit:hover {
+            background: var(--color-accent-light);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-whatsapp {
+            flex: 1;
+            background: #25D366;
+            color: white;
+            padding: 1rem;
+            border-radius: 10px;
+            border: none;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn-whatsapp:hover {
+            background: #20BA5A;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .contact-info {
+            background: linear-gradient(135deg, var(--color-primary) 0%, #0F3A5F 100%);
+            padding: 3rem;
+            border-radius: 20px;
+            color: white;
+        }
+
+        .contact-info h3 {
+            color: white;
+            margin-bottom: 2rem;
+            font-size: 1.75rem;
+        }
+
+        .contact-item {
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .contact-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .contact-label {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .contact-value {
+            font-size: 1.1rem;
+            color: white;
+            font-weight: 500;
+        }
+
+        .map-placeholder {
+            background: var(--color-bg-alt);
+            height: 300px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 2rem;
+            border: 2px dashed var(--color-border);
+            color: var(--color-text-light);
+            font-weight: 600;
+        }
+
+        /* Careers */
+        .jobs-grid {
+            display: grid;
+            gap: 1.5rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .job-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 16px;
+            border: 1px solid var(--color-border);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .job-card:hover {
+            border-color: var(--color-accent);
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-5px);
+        }
+
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1rem;
+        }
+
+        .job-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .job-meta {
+            display: flex;
+            gap: 1.5rem;
+            color: var(--color-text-light);
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .job-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .job-description {
+            color: var(--color-text-light);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .job-apply-btn {
+            background: var(--color-accent);
+            color: white;
+            padding: 0.75rem 1.75rem;
+            border-radius: 8px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .job-apply-btn:hover {
+            background: var(--color-accent-light);
+            transform: translateY(-2px);
+        }
+
+        .job-badge {
+            background: rgba(200, 127, 58, 0.1);
+            color: var(--color-accent);
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--color-primary);
+            color: white;
+            padding: 4rem 2rem 2rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-about h3 {
+            color: white;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .footer-about p {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-section h4 {
+            color: white;
+            margin-bottom: 1.25rem;
+            font-size: 1.1rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            cursor: pointer;
+        }
+
+        .footer-links a:hover {
+            color: var(--color-accent-light);
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .nav-menu {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .features-grid,
+            .products-grid,
+            .values-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .partners-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-features {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .features-grid,
+            .products-grid,
+            .values-grid,
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .partners-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .timeline-item {
+                grid-template-columns: 60px 1fr;
+                gap: 1rem;
+            }
+
+            .timeline-content:first-child {
+                display: none;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .form-buttons {
+                flex-direction: column;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .animate-on-scroll {
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        /* Lightbox */
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(10, 37, 64, 0.95);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            padding: 2rem;
+        }
+
+        .lightbox-content {
+            max-width: 90%;
+            max-height: 90%;
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            width: 80vw;
+            height: 80vh;
+            position: relative;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            background: white;
+            color: var(--color-primary);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox-close:hover {
+            transform: scale(1.1);
+            box-shadow: var(--shadow-lg);
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+        const { motion } = Motion;
+
+        // Header Component
+        const Header = ({ currentPage, setCurrentPage }) => {
+            const [scrolled, setScrolled] = useState(false);
+            const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+            useEffect(() => {
+                const handleScroll = () => {
+                    setScrolled(window.scrollY > 50);
+                };
+                window.addEventListener('scroll', handleScroll);
+                return () => window.removeEventListener('scroll', handleScroll);
+            }, []);
+
+            const navItems = [
+                { name: 'Home', page: 'home' },
+                { name: 'About', page: 'about' },
+                { name: 'Products', page: 'products' },
+                { name: 'Gallery', page: 'gallery' },
+                { name: 'Partners', page: 'partners' },
+                { name: 'Careers', page: 'careers' },
+                { name: 'FAQ', page: 'faq' }
+            ];
+
+            return (
+                <header className={`header ${scrolled ? 'scrolled' : ''}`}>
+                    <div className="nav-container">
+                        <div className="logo" onClick={() => setCurrentPage('home')}>
+                            <div className="logo-icon">RDT</div>
+                            <span>Real Diamond Tools</span>
+                        </div>
+                        <nav>
+                            <ul className="nav-menu">
+                                {navItems.map((item) => (
+                                    <li key={item.page}>
+                                        <a
+                                            className={`nav-link ${currentPage === item.page ? 'active' : ''}`}
+                                            onClick={() => setCurrentPage(item.page)}
+                                        >
+                                            {item.name}
+                                        </a>
+                                    </li>
+                                ))}
+                            </ul>
+                        </nav>
+                        <button className="cta-button" onClick={() => setCurrentPage('contact')}>
+                            Contact Us
+                        </button>
+                        <button className="mobile-menu-btn">☰</button>
+                    </div>
+                </header>
+            );
+        };
+
+        // Home Page
+        const HomePage = ({ setCurrentPage }) => {
+            return (
+                <>
+                    {/* Hero Section */}
+                    <section className="hero">
+                        <div className="hero-bg"></div>
+                        <div className="hero-overlay"></div>
+                        <motion.div 
+                            className="hero-content"
+                            initial={{ opacity: 0, y: 30 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.8 }}
+                        >
+                            <motion.div 
+                                className="hero-badge"
+                                initial={{ opacity: 0, scale: 0.9 }}
+                                animate={{ opacity: 1, scale: 1 }}
+                                transition={{ delay: 0.2 }}
+                            >
+                                Trusted Since 2020
+                            </motion.div>
+                            <motion.h1
+                                initial={{ opacity: 0, y: 20 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ delay: 0.3 }}
+                            >
+                                Precision Tools for a Stronger Ceramic Industry
+                            </motion.h1>
+                            <motion.p 
+                                className="hero-subtitle"
+                                initial={{ opacity: 0, y: 20 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ delay: 0.4 }}
+                            >
+                                Industrial supplier of premium ceramic diamond cutters & abrasives. 
+                                Delivering excellence across Gujarat's manufacturing sector.
+                            </motion.p>
+                            <motion.div 
+                                className="hero-buttons"
+                                initial={{ opacity: 0, y: 20 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ delay: 0.5 }}
+                            >
+                                <button className="btn-primary" onClick={() => setCurrentPage('products')}>
+                                    View Products
+                                </button>
+                                <button className="btn-secondary" onClick={() => setCurrentPage('contact')}>
+                                    Contact Us
+                                </button>
+                            </motion.div>
+                            <motion.div 
+                                className="hero-features"
+                                initial={{ opacity: 0, y: 20 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ delay: 0.6 }}
+                            >
+                                <div className="hero-feature">
+                                    <div className="hero-feature-icon"></div>
+                                    <span className="hero-feature-text">High Durability</span>
+                                </div>
+                                <div className="hero-feature">
+                                    <div className="hero-feature-icon"></div>
+                                    <span className="hero-feature-text">Precision Cutting</span>
+                                </div>
+                                <div className="hero-feature">
+                                    <div className="hero-feature-icon"></div>
+                                    <span className="hero-feature-text">Reliable Supply</span>
+                                </div>
+                                <div className="hero-feature">
+                                    <div className="hero-feature-icon"></div>
+                                    <span className="hero-feature-text">Economical</span>
+                                </div>
+                            </motion.div>
+                        </motion.div>
+                    </section>
+
+                    {/* Why RDT Section */}
+                    <section className="section">
+                        <div className="container">
+                            <div className="section-header">
+                                <div className="section-badge">Why Choose Us</div>
+                                <h2 className="section-title">Why Real Diamond Tools?</h2>
+                                <p className="section-subtitle">
+                                    We provide premium quality cutting tools with unmatched reliability 
+                                    and customer service across Gujarat's ceramic industry.
+                                </p>
+                            </div>
+                            <div className="features-grid">
+                                <motion.div 
+                                    className="feature-card"
+                                    whileHover={{ scale: 1.02 }}
+                                    transition={{ type: "spring", stiffness: 300 }}
+                                >
+                                    <div className="feature-icon">🔷</div>
+                                    <h3 className="feature-title">Premium Quality</h3>
+                                    <p className="feature-description">
+                                        We source only the highest grade diamond cutters and abrasives 
+                                        from trusted manufacturers, ensuring consistent performance and longevity.
+                                    </p>
+                                </motion.div>
+                                <motion.div 
+                                    className="feature-card"
+                                    whileHover={{ scale: 1.02 }}
+                                    transition={{ type: "spring", stiffness: 300 }}
+                                >
+                                    <div className="feature-icon">⚡</div>
+                                    <h3 className="feature-title">Fast Delivery</h3>
+                                    <p className="feature-description">
+                                        Quick turnaround times and reliable supply chain management. 
+                                        We understand downtime costs, so we deliver on time, every time.
+                                    </p>
+                                </motion.div>
+                                <motion.div 
+                                    className="feature-card"
+                                    whileHover={{ scale: 1.02 }}
+                                    transition={{ type: "spring", stiffness: 300 }}
+                                >
+                                    <div className="feature-icon">💎</div>
+                                    <h3 className="feature-title">Competitive Pricing</h3>
+                                    <p className="feature-description">
+                                        Best value for money without compromising on quality. 
+                                        Bulk ordering options and flexible payment terms available.
+                                    </p>
+                                </motion.div>
+                                <motion.div 
+                                    className="feature-card"
+                                    whileHover={{ scale: 1.02 }}
+                                    transition={{ type: "spring", stiffness: 300 }}
+                                >
+                                    <div className="feature-icon">🎯</div>
+                                    <h3 className="feature-title">Expert Support</h3>
+                                    <p className="feature-description">
+                                        Technical guidance and product recommendations from our experienced team. 
+                                        We help you choose the right tools for your specific needs.
+                                    </p>
+                                </motion.div>
+                                <motion.div 
+                                    className="feature-card"
+                                    whileHover={{ scale: 1.02 }}
+                                    transition={{ type: "spring", stiffness: 300 }}
+                                >
+                                    <div className="feature-icon">🤝</div>
+                                    <h3 className="feature-title">Trusted Partnerships</h3>
+                                    <p className="feature-description">
+                                        Building long-term relationships with our clients. Many customers 
+                                        who joined us in 2020 continue to trust us today in 2025.
+                                    </p>
+                                </motion.div>
+                                <motion.div 
+                                    className="feature-card"
+                                    whileHover={{ scale: 1.02 }}
+                                    transition={{ type: "spring", stiffness: 300 }}
+                                >
+                                    <div className="feature-icon">🔧</div>
+                                    <h3 className="feature-title">Wide Range</h3>
+                                    <p className="feature-description">
+                                        Comprehensive selection of diamond cutters and abrasives for all ceramic 
+                                        cutting applications. One-stop solution for all your tooling needs.
+                                    </p>
+                                </motion.div>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Stats Section */}
+                    <section className="section section-alt">
+                        <div className="container">
+                            <div className="stats-grid">
+                                <motion.div 
+                                    className="stat-card"
+                                    initial={{ opacity: 0, y: 20 }}
+                                    whileInView={{ opacity: 1, y: 0 }}
+                                    viewport={{ once: true }}
+                                    transition={{ delay: 0.1 }}
+                                >
+                                    <div className="stat-number">5+</div>
+                                    <div className="stat-label">Years of Excellence</div>
+                                </motion.div>
+                                <motion.div 
+                                    className="stat-card"
+                                    initial={{ opacity: 0, y: 20 }}
+                                    whileInView={{ opacity: 1, y: 0 }}
+                                    viewport={{ once: true }}
+                                    transition={{ delay: 0.2 }}
+                                >
+                                    <div className="stat-number">200+</div>
+                                    <div className="stat-label">Happy Clients</div>
+                                </motion.div>
+                                <motion.div 
+                                    className="stat-card"
+                                    initial={{ opacity: 0, y: 20 }}
+                                    whileInView={{ opacity: 1, y: 0 }}
+                                    viewport={{ once: true }}
+                                    transition={{ delay: 0.3 }}
+                                >
+                                    <div className="stat-number">50K+</div>
+                                    <div className="stat-label">Tools Delivered</div>
+                                </motion.div>
+                                <motion.div 
+                                    className="stat-card"
+                                    initial={{ opacity: 0, y: 20 }}
+                                    whileInView={{ opacity: 1, y: 0 }}
+                                    viewport={{ once: true }}
+                                    transition={{ delay: 0.4 }}
+                                >
+                                    <div className="stat-number">99%</div>
+                                    <div className="stat-label">Client Satisfaction</div>
+                                </motion.div>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Products Preview */}
+                    <section className="section">
+                        <div className="container">
+                            <div className="section-header">
+                                <div className="section-badge">Our Products</div>
+                                <h2 className="section-title">Premium Cutting Solutions</h2>
+                                <p className="section-subtitle">
+                                    Discover our range of high-performance diamond tools designed for 
+                                    the ceramic manufacturing industry.
+                                </p>
+                            </div>
+                            <div className="products-grid">
+                                <motion.div 
+                                    className="product-card"
+                                    whileHover={{ scale: 1.02 }}
+                                >
+                                    <div 
+                                        className="product-image" 
+                                        style={{backgroundImage: 'url(https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?w=800&q=90)'}}
+                                    ></div>
+                                    <div className="product-content">
+                                        <h3 className="product-title">Diamond Cutters</h3>
+                                        <p className="product-description">
+                                            High-precision diamond cutting blades engineered for ceramic tile cutting. 
+                                            Exceptional durability and cutting speed with minimal waste.
+                                        </p>
+                                        <div className="product-features">
+                                            <span className="product-feature-tag">Long Life</span>
+                                            <span className="product-feature-tag">High Speed</span>
+                                            <span className="product-feature-tag">Low Waste</span>
+                                            <span className="product-feature-tag">Precision</span>
+                                        </div>
+                                        <button className="product-btn" onClick={() => setCurrentPage('products')}>
+                                            View Details
+                                        </button>
+                                    </div>
+                                </motion.div>
+                                <motion.div 
+                                    className="product-card"
+                                    whileHover={{ scale: 1.02 }}
+                                >
+                                    <div 
+                                        className="product-image" 
+                                        style={{backgroundImage: 'url(https://images.unsplash.com/photo-1504148455328-c376907d081c?w=800&q=90)'}}
+                                    ></div>
+                                    <div className="product-content">
+                                        <h3 className="product-title">Abrasives</h3>
+                                        <p className="product-description">
+                                            Premium quality abrasive tools for polishing and finishing ceramic surfaces. 
+                                            Consistent performance and superior surface finish quality.
+                                        </p>
+                                        <div className="product-features">
+                                            <span className="product-feature-tag">Smooth Finish</span>
+                                            <span className="product-feature-tag">Economical</span>
+                                            <span className="product-feature-tag">Reliable</span>
+                                            <span className="product-feature-tag">Durable</span>
+                                        </div>
+                                        <button className="product-btn" onClick={() => setCurrentPage('products')}>
+                                            View Details
+                                        </button>
+                                    </div>
+                                </motion.div>
+                            </div>
+                        </div>
+                    </section>
+                </>
+            );
+        };
+
+        // About Page
+        const AboutPage = () => {
+            return (
+                <>
+                    <section className="hero" style={{height: '60vh', marginTop: '80px'}}>
+                        <div className="hero-bg"></div>
+                        <div className="hero-overlay"></div>
+                        <div className="hero-content">
+                            <motion.div 
+                                className="hero-badge"
+                                initial={{ opacity: 0, scale: 0.9 }}
+                                animate={{ opacity: 1, scale: 1 }}
+                            >
+                                Our Story
+                            </motion.div>
+                            <motion.h1
+                                initial={{ opacity: 0, y: 20 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ delay: 0.2 }}
+                            >
+                                About Real Diamond Tools
+                            </motion.h1>
+                            <motion.p 
+                                className="hero-subtitle"
+                                initial={{ opacity: 0, y: 20 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ delay: 0.3 }}
+                            >
+                                Building the future of ceramic manufacturing, one tool at a time.
+                            </motion.p>
+                        </div>
+                    </section>
+
+                    <section className="section">
+                        <div className="container">
+                            <div className="section-header">
+                                <h2 className="section-title">Our Journey</h2>
+                                <p className="section-subtitle">
+                                    Founded in 2020 in Morbi, Gujarat, Real Diamond Tools was born from a vision 
+                                    to serve the thriving ceramic industry with world-class cutting solutions.
+                                </p>
+                            </div>
+                            <div style={{maxWidth: '900px', margin: '0 auto', fontSize: '1.1rem', lineHeight: '1.8', color: 'var(--color-text-light)'}}>
+                                <p style={{marginBottom: '1.5rem'}}>
+                                    Our founder's dream was simple yet ambitious: to become the most trusted supplier of 
+                                    diamond cutting tools for Gujarat's booming ceramic manufacturing sector. Starting with 
+                                    a handful of clients and an unwavering commitment to quality, we've grown into a 
+                                    recognized name in the industry.
+                                </p>
+                                <p style={{marginBottom: '1.5rem'}}>
+                                    What sets us apart is our relentless focus on building lasting partnerships. We don't 
+                                    just supply tools; we become an integral part of our clients' success stories. The fact 
+                                    that customers who joined us in our founding year, 2020, continue to work with us in 
+                                    2025 speaks volumes about our commitment to quality and service.
+                                </p>
+                                <p>
+                                    Today, we serve over 200 ceramic manufacturers across Gujarat, with plans to expand 
+                                    our reach across India. Our mission remains unchanged: to deliver premium quality tools 
+                                    with uncompromising reliability and exceptional customer service.
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section className="section section-alt">
+                        <div className="container">
+                            <div className="section-header">
+                                <div className="section-badge">Our Values</div>
+                                <h2 className="section-title">What Drives Us</h2>
+                            </div>
+                            <div className="values-grid">
+                                <motion.div 
+                                    className="value-card"
+                                    whileHover={{ scale: 1.05 }}
+                                >
+                                    <div className="value-icon">🏆</div>
+                                    <h3 className="value-title">Quality</h3>
+                                    <p className="value-description">
+                                        We never compromise on quality. Every tool we supply meets the highest 
+                                        standards of performance and durability.
+                                    </p>
+                                </motion.div>
+                                <motion.div 
+                                    className="value-card"
+                                    whileHover={{ scale: 1.05 }}
+                                >
+                                    <div className="value-icon">🤝</div>
+                                    <h3 className="value-title">Commitment</h3>
+                                    <p className="value-description">
+                                        Our word is our bond. We're committed to delivering on our promises 
+                                        and building long-term relationships.
+                                    </p>
+                                </motion.div>
+                                <motion.div 
+                                    className="value-card"
+                                    whileHover={{ scale: 1.05 }}
+                                >
+                                    <div className="value-icon">⚡</div>
+                                    <h3 className="value-title">Reliability</h3>
+                                    <p className="value-description">
+                                        Consistent supply, predictable quality, and dependable service. 
+                                        We're the partner you can count on.
+                                    </p>
+                                </motion.div>
+                                <motion.div 
+                                    className="value-card"
+                                    whileHover={{ scale: 1.05 }}
+                                >
+                                    <div className="value-icon">🚚</div>
+                                    <h3 className="value-title">On-Time Delivery</h3>
+                                    <p className="value-description">
+                                        We understand that time is money. Our efficient logistics ensure 
+                                        your tools reach you exactly when you need them.
+                                    </p>
+                                </motion.div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section className="section">
+                        <div className="container">
+                            <div className="section-header">
+                                <div className="section-badge">Timeline</div>
+                                <h2 className="section-title">Our Growth Story</h2>
+                            </div>
+                            <div className="timeline">
+                                <div className="timeline-line"></div>
+                                <motion.div 
+                                    className="timeline-item"
+                                    initial={{ opacity: 0, x: -20 }}
+                                    whileInView={{ opacity: 1, x: 0 }}
+                                    viewport={{ once: true }}
+                                >
+                                    <div className="timeline-content" style={{textAlign: 'right'}}>
+                                        <div className="timeline-year">2020</div>
+                                        <h4 style={{fontSize: '1.25rem', marginBottom: '0.5rem', color: 'var(--color-primary)'}}>
+                                            Foundation
+                                        </h4>
+                                        <p style={{color: 'var(--color-text-light)'}}>
+                                            Real Diamond Tools was founded in Morbi, Gujarat, with a vision to serve 
+                                            the ceramic industry with premium cutting tools.
+                                        </p>
+                                    </div>
+                                    <div className="timeline-dot"></div>
+                                    <div></div>
+                                </motion.div>
+                                <motion.div 
+                                    className="timeline-item"
+                                    initial={{ opacity: 0, x: -20 }}
+                                    whileInView={{ opacity: 1, x: 0 }}
+                                    viewport={{ once: true }}
+                                >
+                                    <div></div>
+                                    <div className="timeline-dot"></div>
+                                    <div className="timeline-content">
+                                        <div className="timeline-year">2021</div>
+                                        <h4 style={{fontSize: '1.25rem', marginBottom: '0.5rem', color: 'var(--color-primary)'}}>
+                                            First 50 Clients
+                                        </h4>
+                                        <p style={{color: 'var(--color-text-light)'}}>
+                                            Achieved our first milestone of 50 satisfied clients across Morbi region, 
+                                            establishing our reputation for quality and reliability.
+                                        </p>
+                                    </div>
+                                </motion.div>
+                                <motion.div 
+                                    className="timeline-item"
+                                    initial={{ opacity: 0, x: -20 }}
+                                    whileInView={{ opacity: 1, x: 0 }}
+                                    viewport={{ once: true }}
+                                >
+                                    <div className="timeline-content" style={{textAlign: 'right'}}>
+                                        <div className="timeline-year">2022</div>
+                                        <h4 style={{fontSize: '1.25rem', marginBottom: '0.5rem', color: 'var(--color-primary)'}}>
+                                            Gujarat Expansion
+                                        </h4>
+                                        <p style={{color: 'var(--color-text-light)'}}>
+                                            Expanded our operations across Gujarat, serving major ceramic hubs 
+                                            and establishing a robust distribution network.
+                                        </p>
+                                    </div>
+                                    <div className="timeline-dot"></div>
+                                    <div></div>
+                                </motion.div>
+                                <motion.div 
+                                    className="timeline-item"
+                                    initial={{ opacity: 0, x: -20 }}
+                                    whileInView={{ opacity: 1, x: 0 }}
+                                    viewport={{ once: true }}
+                                >
+                                    <div></div>
+                                    <div className="timeline-dot"></div>
+                                    <div className="timeline-content">
+                                        <div className="timeline-year">2023</div>
+                                        <h4 style={{fontSize: '1.25rem', marginBottom: '0.5rem', color: 'var(--color-primary)'}}>
+                                            Product Line Expansion
+                                        </h4>
+                                        <p style={{color: 'var(--color-text-light)'}}>
+                                            Introduced a wider range of specialized cutting tools and abrasives, 
+                                            catering to diverse customer requirements.
+                                        </p>
+                                    </div>
+                                </motion.div>
+                                <motion.div 
+                                    className="timeline-item"
+                                    initial={{ opacity: 0, x: -20 }}
+                                    whileInView={{ opacity: 1, x: 0 }}
+                                    viewport={{ once: true }}
+                                >
+                                    <div className="timeline-content" style={{textAlign: 'right'}}>
+                                        <div className="timeline-year">2024</div>
+                                        <h4 style={{fontSize: '1.25rem', marginBottom: '0.5rem', color: 'var(--color-primary)'}}>
+                                            200+ Partners
+                                        </h4>
+                                        <p style={{color: 'var(--color-text-light)'}}>
+                                            Crossed the milestone of 200 active clients, solidifying our position 
+                                            as a trusted partner in Gujarat's ceramic industry.
+                                        </p>
+                                    </div>
+                                    <div className="timeline-dot"></div>
+                                    <div></div>
+                                </motion.div>
+                                <motion.div 
+                                    className="timeline-item"
+                                    initial={{ opacity: 0, x: -20 }}
+                                    whileInView={{ opacity: 1, x: 0 }}
+                                    viewport={{ once: true }}
+                                >
+                                    <div></div>
+                                    <div className="timeline-dot"></div>
+                                    <div className="timeline-content">
+                                        <div className="timeline-year">2025</div>
+                                        <h4 style={{fontSize: '1.25rem', marginBottom: '0.5rem', color: 'var(--color-primary)'}}>
+                                            Pan-India Vision
+                                        </h4>
+                                        <p style={{color: 'var(--color-text-light)'}}>
+                                            Preparing for nationwide expansion, bringing our quality and service 
+                                            to ceramic manufacturers across India.
+                                        </p>
+                                    </div>
+                                </motion.div>
+                            </div>
+                        </div>
+                    </section>
+                </>
+            );
+        };
+
+        // Products Page
+        const ProductsPage = () => {
+            return (
+                <>
+                    <section className="hero" style={{height: '60vh', marginTop: '80px'}}>
+                        <div className="hero-bg"></div>
+                        <div className="hero-overlay"></div>
+                        <div className="hero-content">
+                            <motion.div 
+                                className="hero-badge"
+                                initial={{ opacity: 0, scale: 0.9 }}
+                                animate={{ opacity: 1, scale: 1 }}
+                            >
+                                Our Products
+                            </motion.div>
+                            <motion.h1
+                                initial={{ opacity: 0, y: 20 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ delay: 0.2 }}
+                            >
+                                Premium Cutting Solutions
+                            </motion.h1>
+                            <motion.p 
+                                className="hero-subtitle"
+                                initial={{ opacity: 0, y: 20 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ delay: 0.3 }}
+                            >
+                                High-performance diamond tools engineered for excellence in ceramic manufacturing.
+                            </motion.p>
+                        </div>
+                    </section>
+
+                    <section className="section">
+                        <div className="container">
+                            <div className="products-grid">
+                                <motion.div 
+                                    className="product-card"
+                                    initial={{ opacity: 0, y: 20 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    transition={{ delay: 0.1 }}
+                                >
+                                    <div 
+                                        className="product-image" 
+                                        style={{backgroundImage: 'url(https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?w=800&q=90)'}}
+                                    ></div>
+                                    <div className="product-content">
+                                        <h3 className="product-title">Diamond Cutters</h3>
+                                        <p className="product-description">
+                                            Premium quality diamond cutting blades designed specifically for ceramic tile cutting operations. 
+                                            Our cutters deliver exceptional performance with superior cutting speed, precision, and longevity. 
+                                            Engineered to minimize waste and maximize productivity, these tools are the backbone of efficient 
+                                            ceramic manufacturing.
+                                        </p>
+                                        <h4 style={{fontSize: '1.1rem', fontWeight: '700', color: 'var(--color-primary)', marginBottom: '1rem', marginTop: '1.5rem'}}>
+                                            Key Features:
+                                        </h4>
+                                        <ul style={{color: 'var(--color-text-light)', lineHeight: '1.8', marginBottom: '1.5rem', paddingLeft: '1.5rem'}}>
+                                            <li>Extended blade life reduces replacement costs</li>
+                                            <li>High-speed cutting capabilities for increased throughput</li>
+                                            <li>Precision edges for clean, chip-free cuts</li>
+                                            <li>Minimal material waste during operation</li>
+                                            <li>Consistent performance across extended use</li>
+                                            <li>Compatible with standard cutting equipment</li>
+                                        </ul>
+                                        <div className="product-features">
+                                            <span className="product-feature-tag">Long Life</span>
+                                            <span className="product-feature-tag">High Speed</span>
+                                            <span className="product-feature-tag">Low Waste</span>
+                                            <span className="product-feature-tag">Precision</span>
+                                            <span className="product-feature-tag">Economical</span>
+                                        </div>
+                                        <button className="product-btn">Request Pricing</button>
+                                    </div>
+                                </motion.div>
+
+                                <motion.div 
+                                    className="product-card"
+                                    initial={{ opacity: 0, y: 20 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    transition={{ delay: 0.2 }}
+                                >
+                                    <div 
+                                        className="product-image" 
+                                        style={{backgroundImage: 'url(https://images.unsplash.com/photo-1504148455328-c376907d081c?w=800&q=90)'}}
+                                    ></div>
+                                    <div className="product-content">
+                                        <h3 className="product-title">Abrasives</h3>
+                                        <p className="product-description">
+                                            High-grade abrasive tools for polishing and finishing ceramic surfaces to perfection. 
+                                            Our abrasives deliver consistent results with superior surface finish quality, ensuring 
+                                            your products meet the highest standards. Designed for durability and cost-effectiveness, 
+                                            these tools are essential for achieving professional-grade finishes.
+                                        </p>
+                                        <h4 style={{fontSize: '1.1rem', fontWeight: '700', color: 'var(--color-primary)', marginBottom: '1rem', marginTop: '1.5rem'}}>
+                                            Key Features:
+                                        </h4>
+                                        <ul style={{color: 'var(--color-text-light)', lineHeight: '1.8', marginBottom: '1.5rem', paddingLeft: '1.5rem'}}>
+                                            <li>Superior surface finish quality</li>
+                                            <li>Consistent performance throughout lifespan</li>
+                                            <li>Cost-effective solution for high-volume operations</li>
+                                            <li>Reduced processing time per piece</li>
+                                            <li>Minimal dust generation during use</li>
+                                            <li>Available in various grit sizes for different applications</li>
+                                        </ul>
+                                        <div className="product-features">
+                                            <span className="product-feature-tag">Smooth Finish</span>
+                                            <span className="product-feature-tag">Economical</span>
+                                            <span className="product-feature-tag">Reliable</span>
+                                            <span className="product-feature-tag">Durable</span>
+                                            <span className="product-feature-tag">Consistent</span>
+                                        </div>
+                                        <button className="product-btn">Request Pricing</button>
+                                    </div>
+                                </motion.div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section className="section section-alt">
+                        <div className="container">
+                            <div className="section-header">
+                                <div className="section-badge">Product Benefits</div>
+                                <h2 className="section-title">Why Our Tools Stand Out</h2>
+                            </div>
+                            <div className="features-grid">
+                                <div className="feature-card">
+                                    <div className="feature-icon">💎</div>
+                                    <h3 className="feature-title">Premium Materials</h3>
+                                    <p className="feature-description">
+                                        Only the finest quality diamond and abrasive materials sourced from trusted manufacturers.
+                                    </p>
+                                </div>
+                                <div className="feature-card">
+                                    <div className="feature-icon">⚡</div>
+                                    <h3 className="feature-title">Enhanced Productivity</h3>
+                                    <p className="feature-description">
+                                        Faster cutting speeds and longer tool life mean more output with less downtime.
+                                    </p>
+                                </div>
+                                <div className="feature-card">
+                                    <div className="feature-icon">💰</div>
+                                    <h3 className="feature-title">Cost Savings</h3>
+                                    <p className="feature-description">
+                                        Lower cost per cut and reduced waste translate to significant savings over time.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </>
+            );
+        };
+
+        // Gallery Page
+        const GalleryPage = () => {
+            const [lightboxImage, setLightboxImage] = useState(null);
+
+            const images = [
+                'https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?w=800&q=90',
+                'https://images.unsplash.com/photo-1504148455328-c376907d081c?w=800&q=90',
+                'https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=800&q=90',
+                'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=800&q=90',
+                'https://images.unsplash.com/photo-1581093450021-4a7360e9a6b5?w=800&q=90',
+                'https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=800&q=90',
+                'https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=800&q=90',
+                'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=800&q=90',
+                'https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?w=800&q=90',
+                'https://images.unsplash.com/photo-1504148455328-c376907d081c?w=800&q=90',
+                'https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=800&q=90',
+                'https://images.unsplash.com/photo-1581093450021-4a7360e9a6b5?w=800&q=90'
+            ];
+
+            return (
+                <>
+                    <section className="hero" style={{height: '60vh', marginTop: '80px'}}>
+                        <div className="hero-bg"></div>
+                        <div className="hero-overlay"></div>
+                        <div className="hero-content">
+                            <motion.div 
+                                className="hero-badge"
+                                initial={{ opacity: 0, scale: 0.9 }}
+                                animate={{ opacity: 1, scale: 1 }}
+                            >
+                                Gallery
+                            </motion.div>
+                            <motion.h1
+                                initial={{ opacity: 0, y: 20 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ delay: 0.2 }}
+                            >
+                                Our Tools in Action
+                            </motion.h1>
+                            <motion.p 
+                                className="hero-subtitle"
+                                initial={{ opacity: 0, y: 20 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ delay: 0.3 }}
+                            >
+                                Explore our collection of premium cutting tools and see them in real-world applications.
+                            </motion.p>
+                        </div>
+                    </section>
+
+                    <section className="section">
+                        <div className="container">
+                            <div className="gallery-grid">
+                                {images.map((img, index) => (
+                                    <motion.div
+                                        key={index}
+                                        className="gallery-item"
+                                        style={{backgroundImage: `url(${img})`}}
+                                        onClick={() => setLightboxImage(img)}
+                                        initial={{ opacity: 0, scale: 0.9 }}
+                                        animate={{ opacity: 1, scale: 1 }}
+                                        transition={{ delay: index * 0.05 }}
+                                        whileHover={{ scale: 1.05 }}
+                                    />
+                                ))}
+                            </div>
+                        </div>
+                    </section>
+
+                    {lightboxImage && (
+                        <motion.div 
+                            className="lightbox"
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            onClick={() => setLightboxImage(null)}
+                        >
+                            <div 
+                                className="lightbox-content" 
+                                style={{backgroundImage: `url(${lightboxImage})`}}
+                                onClick={(e) => e.stopPropagation()}
+                            />
+                            <button className="lightbox-close" onClick={() => setLightboxImage(null)}>
+                                ✕
+                            </button>
+                        </motion.div>
+                    )}
+                </>
+            );
+        };
+
+        // Partners Page
+        const PartnersPage = () => {
+            const partners = [
+                'Ceramic Pro', 'TileMasters', 'Gujarat Ceramics', 'Premium Tiles',
+                'Diamond Ceramics', 'Royal Tiles', 'Elite Ceramic', 'Master Tiles',
+                'Apex Ceramics', 'Superior Tiles', 'Crown Ceramics', 'Grand Tiles',
+                'Platinum Ceramic', 'Golden Tiles', 'Prime Ceramics'
+            ];
+
+            return (
+                <>
+                    <section className="hero" style={{height: '60vh', marginTop: '80px'}}>
+                        <div className="hero-bg"></div>
+                        <div className="hero-overlay"></div>
+                        <div className="hero-content">
+                            <motion.div 
+                                className="hero-badge"
+                                initial={{ opacity: 0, scale: 0.9 }}
+                                animate={{ opacity: 1, scale: 1 }}
+                            >
+                                Our Partners
+                            </motion.div>
+                            <motion.h1
+                                initial={{ opacity: 0, y: 20 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ delay: 0.2 }}
+                            >
+                                Trusted by Industry Leaders
+                            </motion.h1>
+                            <motion.p 
+                                className="hero-subtitle"
+                                initial={{ opacity: 0, y: 20 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ delay: 0.3 }}
+                            >
+                                We proudly supply to top ceramic manufacturers across Gujarat.
+                            </motion.p>
+                        </div>
+                    </section>
+
+                    <section className="section">
+                        <div className="container">
+                            <div className="section-header">
+                                <h2 className="section-title">Our Valued Partners</h2>
+                                <p className="section-subtitle">
+                                    Building lasting relationships with Gujarat's premier ceramic manufacturers since 2020.
+                                </p>
+                            </div>
+                            <div className="partners-grid">
+                                {partners.map((partner, index) => (
+                                    <motion.div
+                                        key={index}
+                                        className="partner-card"
+                                        initial={{ opacity: 0, y: 20 }}
+                                        animate={{ opacity: 1, y: 0 }}
+                                        transition={{ delay: index * 0.05 }}
+                                        whileHover={{ scale: 1.05 }}
+                                    >
+                                        <div className="partner-logo">{partner}</div>
+                                    </motion.div>
+                                ))}
+                            </div>
+                        </div>
+                    </section>
+
+                    <section className="section section-alt">
+                        <div className="container" style={{textAlign: 'center'}}>
+                            <h2 className="section-title" style={{marginBottom: '1.5rem'}}>
+                                Join Our Growing Network
+                            </h2>
+                            <p style={{fontSize: '1.2rem', color: 'var(--color-text-light)', maxWidth: '700px', margin: '0 auto 2rem'}}>
+                                Become a partner and experience the Real Diamond Tools difference. 
+                                Premium quality, reliable supply, and exceptional service await.
+                            </p>
+                            <button className="btn-primary">Get in Touch</button>
+                        </div>
+                    </section>
+                </>
+            );
+        };
+
+        // Careers Page
+        const CareersPage = () => {
+            const jobs = [
+                {
+                    title: 'Sales Executive',
+                    location: 'Morbi, Gujarat',
+                    type: 'Full-time',
+                    experience: '2-4 years',
+                    description: 'We are looking for an experienced Sales Executive to expand our client base across Gujarat. The ideal candidate should have strong communication skills and experience in B2B sales, preferably in the industrial or manufacturing sector.'
+                },
+                {
+                    title: 'Supply Chain Manager',
+                    location: 'Morbi, Gujarat',
+                    type: 'Full-time',
+                    experience: '3-5 years',
+                    description: 'Manage end-to-end supply chain operations including inventory management, logistics coordination, and vendor relationships. Experience in manufacturing or industrial supply chain is essential.'
+                },
+                {
+                    title: 'Technical Sales Support',
+                    location: 'Morbi, Gujarat',
+                    type: 'Full-time',
+                    experience: '1-3 years',
+                    description: 'Provide technical support to our sales team and customers. Help clients select the right tools for their needs, troubleshoot issues, and deliver product training. Technical background in ceramic manufacturing preferred.'
+                },
+                {
+                    title: 'Warehouse Supervisor',
+                    location: 'Morbi, Gujarat',
+                    type: 'Full-time',
+                    experience: '2-4 years',
+                    description: 'Oversee warehouse operations including receiving, storage, and dispatch of products. Ensure inventory accuracy, maintain safety standards, and manage warehouse staff effectively.'
+                }
+            ];
+
+            return (
+                <>
+                    <section className="hero" style={{height: '60vh', marginTop: '80px'}}>
+                        <div className="hero-bg"></div>
+                        <div className="hero-overlay"></div>
+                        <div className="hero-content">
+                            <motion.div 
+                                className="hero-badge"
+                                initial={{ opacity: 0, scale: 0.9 }}
+                                animate={{ opacity: 1, scale: 1 }}
+                            >
+                                Careers
+                            </motion.div>
+                            <motion.h1
+                                initial={{ opacity: 0, y: 20 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ delay: 0.2 }}
+                            >
+                                Join the RDT Family
+                            </motion.h1>
+                            <motion.p 
+                                className="hero-subtitle"
+                                initial={{ opacity: 0, y: 20 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ delay: 0.3 }}
+                            >
+                                Build your career with Gujarat's fastest-growing industrial tools supplier.
+                            </motion.p>
+                        </div>
+                    </section>
+
+                    <section className="section">
+                        <div className="container">
+                            <div className="section-header">
+                                <h2 className="section-title">Current Openings</h2>
+                                <p className="section-subtitle">
+                                    We're always looking for talented individuals who share our passion for excellence.
+                                </p>
+                            </div>
+                            <div className="jobs-grid">
+                                {jobs.map((job, index) => (
+                                    <motion.div
+                                        key={index}
+                                        className="job-card"
+                                        initial={{ opacity: 0, y: 20 }}
+                                        animate={{ opacity: 1, y: 0 }}
+                                        transition={{ delay: index * 0.1 }}
+                                    >
+                                        <div className="job-header">
+                                            <div>
+                                                <h3 className="job-title">{job.title}</h3>
+                                                <div className="job-meta">
+                                                    <span className="job-meta-item">📍 {job.location}</span>
+                                                    <span className="job-meta-item">💼 {job.type}</span>
+                                                    <span className="job-meta-item">⏱️ {job.experience}</span>
+                                                </div>
+                                            </div>
+                                            <div className="job-badge">Open</div>
+                                        </div>
+                                        <p className="job-description">{job.description}</p>
+                                        <button className="job-apply-btn">Apply Now</button>
+                                    </motion.div>
+                                ))}
+                            </div>
+                        </div>
+                    </section>
+
+                    <section className="section section-alt">
+                        <div className="container" style={{textAlign: 'center'}}>
+                            <h2 className="section-title" style={{marginBottom: '1.5rem'}}>
+                                Why Work With Us?
+                            </h2>
+                            <div className="features-grid" style={{marginTop: '3rem'}}>
+                                <div className="feature-card">
+                                    <div className="feature-icon">🚀</div>
+                                    <h3 className="feature-title">Growth Opportunities</h3>
+                                    <p className="feature-description">
+                                        We're expanding rapidly. Grow your career as we grow our business.
+                                    </p>
+                                </div>
+                                <div className="feature-card">
+                                    <div className="feature-icon">🤝</div>
+                                    <h3 className="feature-title">Great Culture</h3>
+                                    <p className="feature-description">
+                                        Join a supportive, collaborative team that values your contributions.
+                                    </p>
+                                </div>
+                                <div className="feature-card">
+                                    <div className="feature-icon">💰</div>
+                                    <h3 className="feature-title">Competitive Compensation</h3>
+                                    <p className="feature-description">
+                                        We offer competitive salaries and benefits that reward your talent.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </>
+            );
+        };
+
+        // FAQ Page
+        const FAQPage = () => {
+            const [activeIndex, setActiveIndex] = useState(null);
+
+            const faqs = [
+                {
+                    question: 'Do you supply outside Gujarat?',
+                    answer: 'Currently, we primarily serve ceramic manufacturers across Gujarat. However, we are actively planning to expand our operations pan-India in 2025. If you are interested in our products from outside Gujarat, please reach out to us, and we will do our best to accommodate your requirements.'
+                },
+                {
+                    question: 'Can I request bulk pricing?',
+                    answer: 'Yes, absolutely! We offer competitive bulk pricing for large orders. Our team can provide customized quotes based on your specific requirements and order volumes. Please contact us with your requirements, and we will provide a detailed quotation within 24 hours.'
+                },
+                {
+                    question: 'Do you have sample blades available?',
+                    answer: 'Yes, we can provide sample products for evaluation. This allows you to test the quality and performance of our tools before committing to a full order. Please contact our sales team to request samples, and we will arrange delivery to your facility.'
+                },
+                {
+                    question: 'What is the typical delivery time?',
+                    answer: 'For standard orders within Gujarat, our typical delivery time is 2-3 business days. For bulk orders or customized requirements, delivery may take 5-7 business days. We maintain a robust inventory to ensure quick turnaround times for most orders.'
+                },
+                {
+                    question: 'What payment terms do you offer?',
+                    answer: 'We offer flexible payment terms based on order size and customer relationship. For new customers, we typically work with advance payment or payment on delivery. For established partners, we offer credit terms. Please discuss your specific requirements with our sales team.'
+                },
+                {
+                    question: 'Do you provide technical support?',
+                    answer: 'Yes, our experienced team provides comprehensive technical support to help you select the right tools for your specific applications. We can also provide guidance on optimal usage, maintenance, and troubleshooting. Technical support is available via phone, email, or on-site visits when needed.'
+                },
+                {
+                    question: 'What if I receive a defective product?',
+                    answer: 'Quality is our top priority, but in the rare event you receive a defective product, we have a hassle-free replacement policy. Simply contact us within 48 hours of delivery with details and photos of the defect, and we will arrange for immediate replacement at no additional cost.'
+                },
+                {
+                    question: 'Can I get a product demonstration?',
+                    answer: 'Yes, we offer product demonstrations at your facility. Our technical team can visit your site to demonstrate our products and show you how to achieve optimal results. Please schedule a demonstration appointment through our sales team.'
+                }
+            ];
+
+            return (
+                <>
+                    <section className="hero" style={{height: '60vh', marginTop: '80px'}}>
+                        <div className="hero-bg"></div>
+                        <div className="hero-overlay"></div>
+                        <div className="hero-content">
+                            <motion.div 
+                                className="hero-badge"
+                                initial={{ opacity: 0, scale: 0.9 }}
+                                animate={{ opacity: 1, scale: 1 }}
+                            >
+                                FAQ
+                            </motion.div>
+                            <motion.h1
+                                initial={{ opacity: 0, y: 20 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ delay: 0.2 }}
+                            >
+                                Frequently Asked Questions
+                            </motion.h1>
+                            <motion.p 
+                                className="hero-subtitle"
+                                initial={{ opacity: 0, y: 20 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ delay: 0.3 }}
+                            >
+                                Find answers to common questions about our products and services.
+                            </motion.p>
+                        </div>
+                    </section>
+
+                    <section className="section">
+                        <div className="container">
+                            <div className="faq-container">
+                                {faqs.map((faq, index) => (
+                                    <motion.div
+                                        key={index}
+                                        className={`faq-item ${activeIndex === index ? 'active' : ''}`}
+                                        initial={{ opacity: 0, y: 20 }}
+                                        animate={{ opacity: 1, y: 0 }}
+                                        transition={{ delay: index * 0.05 }}
+                                    >
+                                        <div 
+                                            className="faq-question"
+                                            onClick={() => setActiveIndex(activeIndex === index ? null : index)}
+                                        >
+                                            {faq.question}
+                                            <span className="faq-icon">▼</span>
+                                        </div>
+                                        <div className="faq-answer">
+                                            <p>{faq.answer}</p>
+                                        </div>
+                                    </motion.div>
+                                ))}
+                            </div>
+                        </div>
+                    </section>
+
+                    <section className="section section-alt">
+                        <div className="container" style={{textAlign: 'center'}}>
+                            <h2 className="section-title" style={{marginBottom: '1.5rem'}}>
+                                Still Have Questions?
+                            </h2>
+                            <p style={{fontSize: '1.2rem', color: 'var(--color-text-light)', maxWidth: '700px', margin: '0 auto 2rem'}}>
+                                Our team is here to help. Reach out to us and we'll get back to you promptly.
+                            </p>
+                            <button className="btn-primary">Contact Us</button>
+                        </div>
+                    </section>
+                </>
+            );
+        };
+
+        // Contact Page
+        const ContactPage = () => {
+            return (
+                <>
+                    <section className="hero" style={{height: '60vh', marginTop: '80px'}}>
+                        <div className="hero-bg"></div>
+                        <div className="hero-overlay"></div>
+                        <div className="hero-content">
+                            <motion.div 
+                                className="hero-badge"
+                                initial={{ opacity: 0, scale: 0.9 }}
+                                animate={{ opacity: 1, scale: 1 }}
+                            >
+                                Contact Us
+                            </motion.div>
+                            <motion.h1
+                                initial={{ opacity: 0, y: 20 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ delay: 0.2 }}
+                            >
+                                Get in Touch
+                            </motion.h1>
+                            <motion.p 
+                                className="hero-subtitle"
+                                initial={{ opacity: 0, y: 20 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ delay: 0.3 }}
+                            >
+                                Ready to experience premium quality? Let's start a conversation.
+                            </motion.p>
+                        </div>
+                    </section>
+
+                    <section className="section">
+                        <div className="container">
+                            <div className="contact-grid">
+                                <motion.div
+                                    className="contact-form"
+                                    initial={{ opacity: 0, x: -20 }}
+                                    animate={{ opacity: 1, x: 0 }}
+                                >
+                                    <h3 style={{fontSize: '1.75rem', marginBottom: '1.5rem', color: 'var(--color-primary)'}}>
+                                        Send Us a Message
+                                    </h3>
+                                    <form>
+                                        <div className="form-group">
+                                            <label className="form-label">Full Name</label>
+                                            <input type="text" className="form-input" placeholder="Your name" />
+                                        </div>
+                                        <div className="form-group">
+                                            <label className="form-label">Email Address</label>
+                                            <input type="email" className="form-input" placeholder="your@email.com" />
+                                        </div>
+                                        <div className="form-group">
+                                            <label className="form-label">Phone Number</label>
+                                            <input type="tel" className="form-input" placeholder="+91 XXXXX XXXXX" />
+                                        </div>
+                                        <div className="form-group">
+                                            <label className="form-label">Message</label>
+                                            <textarea 
+                                                className="form-textarea" 
+                                                placeholder="Tell us about your requirements..."
+                                            ></textarea>
+                                        </div>
+                                        <div className="form-buttons">
+                                            <button type="button" className="btn-submit">
+                                                Submit Inquiry
+                                            </button>
+                                            <button type="button" className="btn-whatsapp">
+                                                📱 WhatsApp
+                                            </button>
+                                        </div>
+                                    </form>
+                                    <div className="map-placeholder">
+                                        📍 Map Placeholder - Morbi, Gujarat
+                                    </div>
+                                </motion.div>
+
+                                <motion.div
+                                    className="contact-info"
+                                    initial={{ opacity: 0, x: 20 }}
+                                    animate={{ opacity: 1, x: 0 }}
+                                >
+                                    <h3>Contact Information</h3>
+                                    <div className="contact-item">
+                                        <div className="contact-label">Phone</div>
+                                        <div className="contact-value">+91 XXXXX XXXXX</div>
+                                    </div>
+                                    <div className="contact-item">
+                                        <div className="contact-label">Email</div>
+                                        <div className="contact-value">info@realdiamondtools.com</div>
+                                    </div>
+                                    <div className="contact-item">
+                                        <div className="contact-label">Address</div>
+                                        <div className="contact-value">
+                                            Real Diamond Tools<br />
+                                            Industrial Area, Morbi<br />
+                                            Gujarat 363642, India
+                                        </div>
+                                    </div>
+                                    <div className="contact-item">
+                                        <div className="contact-label">Business Hours</div>
+                                        <div className="contact-value">
+                                            Monday - Saturday<br />
+                                            9:00 AM - 6:00 PM IST
+                                        </div>
+                                    </div>
+                                </motion.div>
+                            </div>
+                        </div>
+                    </section>
+                </>
+            );
+        };
+
+        // Footer Component
+        const Footer = ({ setCurrentPage }) => {
+            return (
+                <footer className="footer">
+                    <div className="footer-content">
+                        <div className="footer-about">
+                            <div className="logo" style={{marginBottom: '1rem'}}>
+                                <div className="logo-icon">RDT</div>
+                                <span>Real Diamond Tools</span>
+                            </div>
+                            <p>
+                                Trusted industrial supplier of premium ceramic diamond cutters and abrasives. 
+                                Serving Gujarat's ceramic industry since 2020 with quality, reliability, and excellence.
+                            </p>
+                        </div>
+                        <div className="footer-section">
+                            <h4>Quick Links</h4>
+                            <ul className="footer-links">
+                                <li><a onClick={() => setCurrentPage('home')}>Home</a></li>
+                                <li><a onClick={() => setCurrentPage('about')}>About Us</a></li>
+                                <li><a onClick={() => setCurrentPage('products')}>Products</a></li>
+                                <li><a onClick={() => setCurrentPage('gallery')}>Gallery</a></li>
+                            </ul>
+                        </div>
+                        <div className="footer-section">
+                            <h4>Company</h4>
+                            <ul className="footer-links">
+                                <li><a onClick={() => setCurrentPage('partners')}>Partners</a></li>
+                                <li><a onClick={() => setCurrentPage('careers')}>Careers</a></li>
+                                <li><a onClick={() => setCurrentPage('faq')}>FAQ</a></li>
+                                <li><a onClick={() => setCurrentPage('contact')}>Contact</a></li>
+                            </ul>
+                        </div>
+                        <div className="footer-section">
+                            <h4>Connect</h4>
+                            <ul className="footer-links">
+                                <li><a>WhatsApp</a></li>
+                                <li><a>Email</a></li>
+                                <li><a>Phone</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div className="footer-bottom">
+                        <p>© 2025 Real Diamond Tools. All rights reserved. | Morbi, Gujarat, India</p>
+                    </div>
+                </footer>
+            );
+        };
+
+        // Main App Component
+        const App = () => {
+            const [currentPage, setCurrentPage] = useState('home');
+
+            useEffect(() => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }, [currentPage]);
+
+            const renderPage = () => {
+                switch(currentPage) {
+                    case 'home':
+                        return <HomePage setCurrentPage={setCurrentPage} />;
+                    case 'about':
+                        return <AboutPage />;
+                    case 'products':
+                        return <ProductsPage />;
+                    case 'gallery':
+                        return <GalleryPage />;
+                    case 'partners':
+                        return <PartnersPage />;
+                    case 'careers':
+                        return <CareersPage />;
+                    case 'faq':
+                        return <FAQPage />;
+                    case 'contact':
+                        return <ContactPage />;
+                    default:
+                        return <HomePage setCurrentPage={setCurrentPage} />;
+                }
+            };
+
+            return (
+                <>
+                    <Header currentPage={currentPage} setCurrentPage={setCurrentPage} />
+                    {renderPage()}
+                    <Footer setCurrentPage={setCurrentPage} />
+                </>
+            );
+        };
+
+        // Render App
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
