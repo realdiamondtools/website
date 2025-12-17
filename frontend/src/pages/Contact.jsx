@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
+import { FaWhatsapp } from 'react-icons/fa';
 import { contactPage, companyInfo } from '../data/content';
 import { submitContactForm } from '../services/api';
 
@@ -133,7 +134,7 @@ const Contact = () => {
                                         {status === 'submitting' ? 'Sending...' : 'Submit Inquiry'}
                                     </button>
                                     <button type="button" className="btn-whatsapp">
-                                        📱 WhatsApp
+                                        <FaWhatsapp size={24} />
                                     </button>
                                 </div>
                             </form>

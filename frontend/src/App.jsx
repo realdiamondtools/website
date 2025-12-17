@@ -5,7 +5,6 @@ import Footer from './components/Footer';
 import Home from './pages/Home';
 import About from './pages/About';
 import Products from './pages/Products';
-import Gallery from './pages/Gallery';
 import Partners from './pages/Partners';
 import Careers from './pages/Careers';
 import FAQ from './pages/FAQ';
@@ -30,7 +29,6 @@ const App = () => {
                 <Route path="/" element={<Home />} />
                 <Route path="/about" element={<About />} />
                 <Route path="/products" element={<Products />} />
-                <Route path="/gallery" element={<Gallery />} />
                 <Route path="/partners" element={<Partners />} />
                 <Route path="/careers" element={<Careers />} />
                 <Route path="/faq" element={<FAQ />} />

@@ -1,3 +1,6 @@
+import React from 'react';
+import { FaMedal, FaShippingFast, FaTags, FaHeadset, FaHandshake, FaTools, FaAward, FaShieldAlt, FaTruck, FaChartLine, FaUsers, FaMoneyBillWave, FaGem, FaCoins, FaRocket } from 'react-icons/fa';
+
 export const companyInfo = {
     name: "Real Diamond Tools",
     shortName: "RDT",
@@ -31,7 +34,6 @@ export const navigation = [
     { name: 'Home', path: '/' },
     { name: 'About', path: '/about' },
     { name: 'Products', path: '/products' },
-    { name: 'Gallery', path: '/gallery' },
     { name: 'Partners', path: '/partners' },
     { name: 'Careers', path: '/careers' },
     { name: 'FAQ', path: '/faq' }
@@ -51,32 +53,32 @@ export const homePage = {
     },
     features: [
         {
-            icon: "🔷",
+            icon: <FaMedal size={32} />,
             title: "Premium Quality",
             description: "We source only the highest grade diamond cutters and abrasives from trusted manufacturers, ensuring consistent performance and longevity."
         },
         {
-            icon: "⚡",
+            icon: <FaShippingFast size={32} />,
             title: "Fast Delivery",
             description: "Quick turnaround times and reliable supply chain management. We understand downtime costs, so we deliver on time, every time."
         },
         {
-            icon: "💎",
+            icon: <FaTags size={32} />,
             title: "Competitive Pricing",
             description: "Best value for money without compromising on quality. Bulk ordering options and flexible payment terms available."
         },
         {
-            icon: "🎯",
+            icon: <FaHeadset size={32} />,
             title: "Expert Support",
             description: "Technical guidance and product recommendations from our experienced team. We help you choose the right tools for your specific needs."
         },
         {
-            icon: "🤝",
+            icon: <FaHandshake size={32} />,
             title: "Trusted Partnerships",
             description: "Building long-term relationships with our clients. Many customers who joined us in 2020 continue to trust us today in 2025."
         },
         {
-            icon: "🔧",
+            icon: <FaTools size={32} />,
             title: "Wide Range",
             description: "Comprehensive selection of diamond cutters and abrasives for all ceramic cutting applications. One-stop solution for all your tooling needs."
         }
@@ -106,22 +108,22 @@ export const aboutPage = {
     },
     values: [
         {
-            icon: "🏆",
+            icon: <FaAward size={32} />,
             title: "Quality",
             description: "We never compromise on quality. Every tool we supply meets the highest standards of performance and durability."
         },
         {
-            icon: "🤝",
+            icon: <FaHandshake size={32} />,
             title: "Commitment",
             description: "Our word is our bond. We're committed to delivering on our promises and building long-term relationships."
         },
         {
-            icon: "⚡",
+            icon: <FaShieldAlt size={32} />,
             title: "Reliability",
             description: "Consistent supply, predictable quality, and dependable service. We're the partner you can count on."
         },
         {
-            icon: "🚚",
+            icon: <FaTruck size={32} />,
             title: "On-Time Delivery",
             description: "We understand that time is money. Our efficient logistics ensure your tools reach you exactly when you need them."
         }
@@ -170,7 +172,7 @@ export const productsPage = {
         {
             title: "Diamond Cutters",
             description: "Premium quality diamond cutting blades designed specifically for ceramic tile cutting operations. Our cutters deliver exceptional performance with superior cutting speed, precision, and longevity. Engineered to minimize waste and maximize productivity, these tools are the backbone of efficient ceramic manufacturing.",
-            image: "https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?w=800&q=90",
+            image: "/assets/diamond-cutters.png",
             features: [
                 "Extended blade life reduces replacement costs",
                 "High-speed cutting capabilities for increased throughput",
@@ -184,7 +186,7 @@ export const productsPage = {
         {
             title: "Abrasives",
             description: "High-grade abrasive tools for polishing and finishing ceramic surfaces to perfection. Our abrasives deliver consistent results with superior surface finish quality, ensuring your products meet the highest standards. Designed for durability and cost-effectiveness, these tools are essential for achieving professional-grade finishes.",
-            image: "https://images.unsplash.com/photo-1590959651373-a3db0f38a96b?w=800&q=90",
+            image: "/assets/abrasives.png",
             features: [
                 "Superior surface finish quality",
                 "Consistent performance throughout lifespan",
@@ -198,44 +200,24 @@ export const productsPage = {
     ],
     benefits: [
         {
-            icon: "💎",
+            icon: <FaGem size={32} />,
             title: "Premium Materials",
             description: "Only the finest quality diamond and abrasive materials sourced from trusted manufacturers."
         },
         {
-            icon: "⚡",
+            icon: <FaChartLine size={32} />,
             title: "Enhanced Productivity",
             description: "Faster cutting speeds and longer tool life mean more output with less downtime."
         },
         {
-            icon: "💰",
+            icon: <FaCoins size={32} />,
             title: "Cost Savings",
             description: "Lower cost per cut and reduced waste translate to significant savings over time."
         }
     ]
 };
 
-export const galleryPage = {
-    hero: {
-        badge: "Gallery",
-        title: "Our Tools in Action",
-        subtitle: "Explore our collection of premium cutting tools and see them in real-world applications."
-    },
-    images: [
-        'https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?w=800&q=90', // Saw blade
-        'https://images.unsplash.com/photo-1605218427368-35b089b8a409?w=800&q=90', // Gold texture
-        'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=800&q=90', // Factory
-        'https://images.unsplash.com/photo-1590959651373-a3db0f38a96b?w=800&q=90', // Saw blade 2
-        'https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=800&q=90', // Gold texture 2
-        'https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?w=800&q=90', // Industrial
-        'https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=800&q=90', // Machine
-        'https://images.unsplash.com/photo-1534398079543-7ae6d016b86a?w=800&q=90', // Tools
-        'https://images.unsplash.com/photo-1504148455328-c376907d081c?w=800&q=90', // Workshop
-        'https://images.unsplash.com/photo-1581093450021-4a7360e9a6b5?w=800&q=90', // Factory 2
-        'https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=800&q=90', // Worker
-        'https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=800&q=90'  // Industry
-    ]
-};
+
 
 export const partnersPage = {
     hero: {
@@ -244,10 +226,36 @@ export const partnersPage = {
         subtitle: "We proudly supply to top ceramic manufacturers across Gujarat."
     },
     partnersList: [
-        'Ceramic Pro', 'TileMasters', 'Gujarat Ceramics', 'Premium Tiles',
-        'Diamond Ceramics', 'Royal Tiles', 'Elite Ceramic', 'Master Tiles',
-        'Apex Ceramics', 'Superior Tiles', 'Crown Ceramics', 'Grand Tiles',
-        'Platinum Ceramic', 'Golden Tiles', 'Prime Ceramics'
+        {
+            name: 'Nexion Ceramics',
+            description: 'A joint venture offering high-quality sintered stone and porcelain slabs.',
+            website: '#',
+            year: '2020'
+        },
+        {
+            name: 'Ajita Ceramics',
+            description: 'Premier manufacturer of digital wall tiles with innovative designs.',
+            website: '#',
+            year: '2021'
+        },
+        {
+            name: 'Simpolo Ceramics',
+            description: 'Leaders in technical innovation and new age tiling solutions.',
+            website: '#',
+            year: '2022'
+        },
+        {
+            name: 'Varmora Granito',
+            description: 'Setting global standards in ceramic and porcelain tiles.',
+            website: '#',
+            year: '2023'
+        },
+        {
+            name: 'Sunheart Tiles',
+            description: 'Known for their high-quality GVT and PGVT collections.',
+            website: '#',
+            year: '2024'
+        }
     ]
 };
 
@@ -289,17 +297,17 @@ export const careersPage = {
     ],
     benefits: [
         {
-            icon: "🚀",
+            icon: <FaRocket size={32} />,
             title: "Growth Opportunities",
             description: "We're expanding rapidly. Grow your career as we grow our business."
         },
         {
-            icon: "🤝",
+            icon: <FaUsers size={32} />,
             title: "Great Culture",
             description: "Join a supportive, collaborative team that values your contributions."
         },
         {
-            icon: "💰",
+            icon: <FaMoneyBillWave size={32} />,
             title: "Competitive Compensation",
             description: "We offer competitive salaries and benefits that reward your talent."
         }

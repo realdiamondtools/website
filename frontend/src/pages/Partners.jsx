@@ -42,17 +42,27 @@ const Partners = () => {
                             Building lasting relationships with Gujarat's premier ceramic manufacturers since 2020.
                         </p>
                     </div>
-                    <div className="partners-grid">
+                    <div className="timeline">
+                        <div className="timeline-line"></div>
                         {partnersPage.partnersList.map((partner, index) => (
                             <motion.div
                                 key={index}
-                                className="partner-card"
-                                initial={{ opacity: 0, y: 20 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                transition={{ delay: index * 0.05 }}
-                                whileHover={{ scale: 1.05 }}
+                                className="timeline-item"
+                                initial={{ opacity: 0, x: index % 2 === 0 ? -50 : 50 }}
+                                whileInView={{ opacity: 1, x: 0 }}
+                                transition={{ duration: 0.5, delay: index * 0.1 }}
+                                viewport={{ once: true }}
                             >
-                                <div className="partner-logo">{partner}</div>
+                                <div className={`timeline-content ${index % 2 !== 0 ? 'right' : ''}`} style={{ gridColumn: index % 2 === 0 ? '1' : '3' }}>
+                                    <h3 className="timeline-year" style={{ fontSize: '1.25rem' }}>{partner.year}</h3>
+                                    <h4 className="value-title">{partner.name}</h4>
+                                    <p className="value-description">{partner.description}</p>
+                                    <a href={partner.website} className="nav-link" style={{ marginTop: '1rem', display: 'inline-block', fontSize: '0.9rem' }}>
+                                        Visit Website →
+                                    </a>
+                                </div>
+                                <div className="timeline-dot" style={{ gridColumn: '2' }}></div>
+                                <div style={{ gridColumn: index % 2 === 0 ? '3' : '1' }}></div>
                             </motion.div>
                         ))}
                     </div>

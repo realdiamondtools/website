@@ -4,10 +4,12 @@ import { productsPage } from '../data/content';
 import { getProducts } from '../services/api';
 
 const Products = () => {
-    const [products, setProducts] = useState([]);
-    const [loading, setLoading] = useState(true);
+    const [products, setProducts] = useState(productsPage.products);
+    const [loading, setLoading] = useState(false);
     const [error, setError] = useState(null);
 
+    /* 
+    // Temporarily disabled to use updated local content
     useEffect(() => {
         const fetchProducts = async () => {
             try {
@@ -24,6 +26,7 @@ const Products = () => {
 
         fetchProducts();
     }, []);
+    */
 
     return (
         <>
