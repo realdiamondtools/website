@@ -1,8 +1,11 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
+import { useNavigate } from 'react-router-dom';
 import { partnersPage } from '../data/content';
 
 const Partners = () => {
+    const navigate = useNavigate();
+
     return (
         <>
             <section className="hero-small">
@@ -78,7 +81,7 @@ const Partners = () => {
                         Become a partner and experience the Real Diamond Tools difference.
                         Premium quality, reliable supply, and exceptional service await.
                     </p>
-                    <button className="btn-primary">Get in Touch</button>
+                    <button className="btn-primary" onClick={() => navigate('/contact')}>Get in Touch</button>
                 </div>
             </section>
         </>

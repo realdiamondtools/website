@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
+import { useNavigate } from 'react-router-dom'; // Import useNavigate
 import { faqPage } from '../data/content';
 
 const FAQ = () => {
     const [activeIndex, setActiveIndex] = useState(null);
+    const navigate = useNavigate(); // Initialize hook
 
     return (
         <>
@@ -71,7 +73,7 @@ const FAQ = () => {
                     <p style={{ fontSize: '1.2rem', color: 'var(--color-text-light)', maxWidth: '700px', margin: '0 auto 2rem' }}>
                         Our team is here to help. Reach out to us and we'll get back to you promptly.
                     </p>
-                    <button className="btn-primary">Contact Us</button>
+                    <button className="btn-primary" onClick={() => navigate('/contact')}>Contact Us</button>
                 </div>
             </section>
         </>
