@@ -24,7 +24,7 @@ const Home = () => {
                             Revolutionize Your <span>Tile Cutting with</span> <span>Real Diamond</span>
                         </h1>
                         <p className="hero-subtitle">
-                            Real Diamond Tools is a leading B2B company that specializes in providing high-quality ceramic diamond cutters and abrasives for the tile cutting industry.
+                            Real Diamond Tools is a leading company that specializes in providing high-quality ceramic diamond cutters and abrasives for the tile cutting industry.
                         </p>
                         <div className="hero-buttons">
                             <button className="btn-white-pill" onClick={() => navigate('/products')}>
