@@ -83,18 +83,25 @@ const About = () => {
                         <h2 className="section-title">Our Growth Story</h2>
                     </div>
                     <div className="timeline">
-                        <div className="timeline-line"></div>
+                        <motion.div
+                            className="timeline-line"
+                            initial={{ height: 0 }}
+                            whileInView={{ height: '100%' }}
+                            viewport={{ once: true }}
+                            transition={{ duration: 1.5, ease: "easeInOut" }}
+                        ></motion.div>
                         {aboutPage.timeline.map((item, index) => (
-                            <motion.div
-                                className="timeline-item"
-                                initial={{ opacity: 0, x: -20 }}
-                                whileInView={{ opacity: 1, x: 0 }}
-                                viewport={{ once: true }}
-                                key={index}
-                            >
+                            <div className="timeline-item" key={index}>
                                 {index % 2 === 0 ? (
                                     <>
-                                        <div className="timeline-content" style={{ textAlign: 'right' }}>
+                                        <motion.div
+                                            className="timeline-content"
+                                            style={{ textAlign: 'right' }}
+                                            initial={{ opacity: 0, x: -50 }}
+                                            whileInView={{ opacity: 1, x: 0 }}
+                                            viewport={{ once: true, margin: "-100px" }}
+                                            transition={{ duration: 0.6, delay: 0.2 }}
+                                        >
                                             <div className="timeline-year">{item.year}</div>
                                             <h4 style={{ fontSize: '1.25rem', marginBottom: '0.5rem', color: 'var(--color-primary)' }}>
                                                 {item.title}
@@ -102,15 +109,33 @@ const About = () => {
                                             <p style={{ color: 'var(--color-text-light)' }}>
                                                 {item.description}
                                             </p>
-                                        </div>
-                                        <div className="timeline-dot"></div>
+                                        </motion.div>
+                                        <motion.div
+                                            className="timeline-dot"
+                                            initial={{ scale: 0 }}
+                                            whileInView={{ scale: 1 }}
+                                            viewport={{ once: true }}
+                                            transition={{ type: "spring", stiffness: 300, damping: 20, delay: 0.1 }}
+                                        ></motion.div>
                                         <div></div>
                                     </>
                                 ) : (
                                     <>
                                         <div></div>
-                                        <div className="timeline-dot"></div>
-                                        <div className="timeline-content">
+                                        <motion.div
+                                            className="timeline-dot"
+                                            initial={{ scale: 0 }}
+                                            whileInView={{ scale: 1 }}
+                                            viewport={{ once: true }}
+                                            transition={{ type: "spring", stiffness: 300, damping: 20, delay: 0.1 }}
+                                        ></motion.div>
+                                        <motion.div
+                                            className="timeline-content"
+                                            initial={{ opacity: 0, x: 50 }}
+                                            whileInView={{ opacity: 1, x: 0 }}
+                                            viewport={{ once: true, margin: "-100px" }}
+                                            transition={{ duration: 0.6, delay: 0.2 }}
+                                        >
                                             <div className="timeline-year">{item.year}</div>
                                             <h4 style={{ fontSize: '1.25rem', marginBottom: '0.5rem', color: 'var(--color-primary)' }}>
                                                 {item.title}
@@ -118,10 +143,10 @@ const About = () => {
                                             <p style={{ color: 'var(--color-text-light)' }}>
                                                 {item.description}
                                             </p>
-                                        </div>
+                                        </motion.div>
                                     </>
                                 )}
-                            </motion.div>
+                            </div>
                         ))}
                     </div>
                 </div>

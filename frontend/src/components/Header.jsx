@@ -1,10 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { FaSun, FaMoon } from 'react-icons/fa';
 import { navigation, companyInfo } from '../data/content';
 
 const Header = () => {
     const [scrolled, setScrolled] = useState(false);
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+    const [theme, setTheme] = useState(localStorage.getItem('theme') || 'dark');
     const location = useLocation();
     const navigate = useNavigate();
 
@@ -15,6 +17,24 @@ const Header = () => {
         window.addEventListener('scroll', handleScroll);
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
+
+    // Theme Effect
+    useEffect(() => {
+        document.documentElement.setAttribute('data-theme', theme);
+        localStorage.setItem('theme', theme);
+    }, [theme]);
+
+    // Handle System Preference on Mount if no local storage
+    useEffect(() => {
+        if (!localStorage.getItem('theme')) {
+            const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            setTheme(systemPrefersDark ? 'dark' : 'light');
+        }
+    }, []);
+
+    const toggleTheme = () => {
+        setTheme(prevTheme => prevTheme === 'dark' ? 'light' : 'dark');
+    };
 
     // Close mobile menu when route changes
     useEffect(() => {
@@ -55,20 +75,43 @@ const Header = () => {
                     </ul>
                 </nav>
 
-                <button
-                    className="cta-button"
-                    onClick={() => navigate('/contact')}
-                >
-                    Contact Us
-                </button>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+                    <button
+                        className="btn-primary" // Updated to use the new class
+                        onClick={() => navigate('/contact')}
+                        style={{ padding: '0.6rem 1.5rem', fontSize: '0.9rem' }} // Slight override for header sizing
+                    >
+                        Contact Us
+                    </button>
 
-                <button
-                    className="mobile-menu-btn"
-                    onClick={toggleMobileMenu}
-                    aria-label="Toggle menu"
-                >
-                    {mobileMenuOpen ? '✕' : '☰'}
-                </button>
+                    <button
+                        onClick={toggleTheme}
+                        style={{
+                            background: 'transparent',
+                            border: '1px solid var(--color-nav-border)', // Use variable border
+                            color: 'var(--color-primary)', // Use variable color
+                            width: '40px',
+                            height: '40px',
+                            borderRadius: '50%',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            cursor: 'pointer',
+                            transition: 'all 0.3s ease'
+                        }}
+                        aria-label="Toggle Theme"
+                    >
+                        {theme === 'dark' ? <FaSun size={18} /> : <FaMoon size={18} />}
+                    </button>
+
+                    <button
+                        className="mobile-menu-btn"
+                        onClick={toggleMobileMenu}
+                        aria-label="Toggle menu"
+                    >
+                        {mobileMenuOpen ? '✕' : '☰'}
+                    </button>
+                </div>
             </div>
         </header>
     );
