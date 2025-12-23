@@ -4,6 +4,7 @@ import { FaMedal, FaShippingFast, FaTags, FaHeadset, FaHandshake, FaTools, FaAwa
 export const companyInfo = {
     name: "Real Diamond Tools",
     shortName: "RDT",
+    logo: "/assets/realdiamondtools-logo.png",
     tagline: "Precision Tools for a Stronger Ceramic Industry",
     description: "Industrial supplier of premium ceramic diamond cutters & abrasives. Delivering excellence across Gujarat's manufacturing sector.",
     foundedYear: 2020,
@@ -15,12 +16,12 @@ export const companyInfo = {
     },
     contact: {
         phone: "+91 98873-87538",
-        email: "info@realdiamondtools.com",
+        email: "realdiamondtools608@gmail.com",
         whatsapp: "+91 98873-87538"
     },
     socials: {
         whatsapp: "+91 98873-87538",
-        email: "info@realdiamondtools.com",
+        email: "realdiamondtools608@gmail.com",
         phone: "+91 9887387538"
     },
     businessHours: {

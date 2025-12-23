@@ -19,7 +19,7 @@ const Home = () => {
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.8 }}
                     >
-                        <div className="hero-label">Diamond Cutting Expertise</div>
+                        <div className="hero-label">Welcome to Real Diamond Tools</div>
                         <h1>
                             Revolutionize Your <span>Tile Cutting with</span> <span>Real Diamond</span>
                         </h1>
@@ -40,7 +40,7 @@ const Home = () => {
                         transition={{ duration: 1, delay: 0.2 }}
                     >
                         {/* Using the 3D rendered product */}
-                        <img src="/assets/hero-product.png" alt="Real Diamond Tools Box" className="hero-product-img" />
+                        <img src="/assets/hero-glass-tools.png" alt="Real Diamond Tools Collection" className="hero-product-img" />
                     </motion.div>
                 </div>
             </section>
@@ -112,7 +112,7 @@ const Home = () => {
                                 <p>
                                     Unlock the full potential of your tile cutting business with our cutting-edge ceramic diamond tools. Designed for unparalleled precision, efficiency, and productivity in your operations.
                                 </p>
-                                <button className="btn-white-pill" style={{ background: 'transparent', border: '1px solid white', color: 'white' }} onClick={() => navigate('/products')}>
+                                <button className="btn-outline-pill" onClick={() => navigate('/products')}>
                                     Explore Our Solutions
                                 </button>
                             </div>

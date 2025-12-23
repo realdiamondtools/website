@@ -1,32 +1,10 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { productsPage } from '../data/content';
-import { getProducts } from '../services/api';
-
 const Products = () => {
     const [products, setProducts] = useState(productsPage.products);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState(null);
-
-    /* 
-    // Temporarily disabled to use updated local content
-    useEffect(() => {
-        const fetchProducts = async () => {
-            try {
-                const data = await getProducts();
-                setProducts(data);
-                setLoading(false);
-            } catch (err) {
-                console.error("Failed to fetch products", err);
-                // Fallback to static data if API fails (optional, for demo purposes)
-                setProducts(productsPage.products);
-                setLoading(false);
-            }
-        };
-
-        fetchProducts();
-    }, []);
-    */
 
     return (
         <>

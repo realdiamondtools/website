@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { FaWhatsapp, FaPhoneAlt, FaEnvelope, FaMapMarkerAlt, FaClock } from 'react-icons/fa';
 import { contactPage, companyInfo } from '../data/content';
-import { submitContactForm } from '../services/api';
+
 
 const Contact = () => {
     const [formData, setFormData] = useState({
@@ -15,19 +15,6 @@ const Contact = () => {
 
     const handleChange = (e) => {
         setFormData({ ...formData, [e.target.name]: e.target.value });
-    };
-
-    const handleSubmit = async (e) => {
-        e.preventDefault();
-        setStatus('submitting');
-        try {
-            await submitContactForm(formData);
-            setStatus('success');
-            setFormData({ name: '', email: '', phone: '', message: '' });
-        } catch (error) {
-            console.error("Error submitting form:", error);
-            setStatus('error');
-        }
     };
 
     return (
@@ -125,7 +112,37 @@ const Contact = () => {
                                         Message sent! We'll be in touch soon.
                                     </div>
                                 )}
-                                <form onSubmit={handleSubmit}>
+                                {status === 'error' && (
+                                    <div className="alert-error" style={{ color: 'red', marginBottom: '1rem' }}>
+                                        Oops! There was a problem submitting your form.
+                                    </div>
+                                )}
+                                <form
+                                    action="https://formspree.io/f/xbdrqlrq"
+                                    method="POST"
+                                    onSubmit={async (e) => {
+                                        e.preventDefault();
+                                        setStatus('submitting');
+                                        try {
+                                            const response = await fetch("https://formspree.io/f/xbdrqlrq", {
+                                                method: "POST",
+                                                body: new FormData(e.target),
+                                                headers: {
+                                                    'Accept': 'application/json'
+                                                }
+                                            });
+                                            if (response.ok) {
+                                                setStatus('success');
+                                                setFormData({ name: '', email: '', phone: '', message: '' });
+                                            } else {
+                                                setStatus('error');
+                                            }
+                                        } catch (error) {
+                                            console.error("Error submitting form:", error);
+                                            setStatus('error');
+                                        }
+                                    }}
+                                >
                                     <div className="input-group">
                                         <input
                                             type="text"
@@ -168,7 +185,21 @@ const Contact = () => {
                                     <button type="submit" className="submit-btn" disabled={status === 'submitting'}>
                                         {status === 'submitting' ? 'Sending...' : 'Send Message'}
                                     </button>
-                                    <button type="button" className="whatsapp-btn">
+                                    <button
+                                        type="button"
+                                        className="whatsapp-btn"
+                                        onClick={() => {
+                                            const phone = companyInfo.contact.whatsapp.replace(/[^0-9]/g, '');
+                                            const text = encodeURIComponent(
+                                                `*New Inquiry from Website*\n\n` +
+                                                `*Name:* ${formData.name || 'N/A'}\n` +
+                                                `*Email:* ${formData.email || 'N/A'}\n` +
+                                                `*Phone:* ${formData.phone || 'N/A'}\n\n` +
+                                                `*Message:*\n${formData.message || ''}`
+                                            );
+                                            window.open(`https://wa.me/${phone}?text=${text}`, '_blank');
+                                        }}
+                                    >
                                         <FaWhatsapp style={{ marginRight: '0.5rem' }} /> Chat on WhatsApp
                                     </button>
                                 </form>

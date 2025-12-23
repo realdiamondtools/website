@@ -6,7 +6,7 @@ import { navigation, companyInfo } from '../data/content';
 const Header = () => {
     const [scrolled, setScrolled] = useState(false);
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-    const [theme, setTheme] = useState(localStorage.getItem('theme') || 'dark');
+    const [theme, setTheme] = useState(localStorage.getItem('theme') || 'light');
     const location = useLocation();
     const navigate = useNavigate();
 
@@ -23,14 +23,6 @@ const Header = () => {
         document.documentElement.setAttribute('data-theme', theme);
         localStorage.setItem('theme', theme);
     }, [theme]);
-
-    // Handle System Preference on Mount if no local storage
-    useEffect(() => {
-        if (!localStorage.getItem('theme')) {
-            const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-            setTheme(systemPrefersDark ? 'dark' : 'light');
-        }
-    }, []);
 
     const toggleTheme = () => {
         setTheme(prevTheme => prevTheme === 'dark' ? 'light' : 'dark');
@@ -54,64 +46,83 @@ const Header = () => {
         <header className={`header ${scrolled ? 'scrolled' : ''}`}>
             <div className="nav-container">
                 <div className="logo" onClick={() => navigate('/')}>
-                    <div className="logo-icon">{companyInfo.shortName}</div>
+                    <img
+                        src={companyInfo.logo}
+                        alt={companyInfo.name}
+                        style={{ height: '40px', width: 'auto', objectFit: 'contain' }}
+                    />
                     <span>{companyInfo.name}</span>
                 </div>
 
                 <nav>
-                    {/* Desktop & Mobile Menu combined - styling handles visibility */}
-                    <ul className={`nav-menu ${mobileMenuOpen ? 'active' : ''}`}>
+                    <div className={`nav-menu ${mobileMenuOpen ? 'active' : ''}`}>
                         {navigation.map((item) => (
-                            <li key={item.path}>
-                                <Link
-                                    to={item.path}
-                                    className={`nav-link ${isActive(item.path) ? 'active' : ''}`}
-                                    onClick={() => setMobileMenuOpen(false)}
-                                >
-                                    {item.name}
-                                </Link>
-                            </li>
+                            <Link
+                                key={item.path}
+                                to={item.path}
+                                className={`nav-link ${isActive(item.path) ? 'active' : ''}`}
+                                onClick={() => setMobileMenuOpen(false)}
+                            >
+                                {item.name}
+                            </Link>
                         ))}
-                    </ul>
+
+                        {/* Mobile Only Items */}
+                        <div className="mobile-nav-items">
+                            <button
+                                className="btn-primary"
+                                onClick={() => {
+                                    navigate('/contact');
+                                    setMobileMenuOpen(false);
+                                }}
+                            >
+                                Contact Us
+                            </button>
+                            <button
+                                onClick={toggleTheme}
+                                className="theme-toggle-mobile"
+                                style={{
+                                    background: 'transparent',
+                                    border: '1px solid var(--color-primary)',
+                                    color: 'var(--color-primary)',
+                                    padding: '0.5rem 1rem',
+                                    borderRadius: '50px',
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    gap: '0.5rem',
+                                    cursor: 'pointer'
+                                }}
+                            >
+                                {theme === 'dark' ? <><FaSun /> Light Mode</> : <><FaMoon /> Dark Mode</>}
+                            </button>
+                        </div>
+                    </div>
                 </nav>
 
-                <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+                <div className="desktop-actions">
                     <button
-                        className="btn-primary" // Updated to use the new class
+                        className="btn-primary"
                         onClick={() => navigate('/contact')}
-                        style={{ padding: '0.6rem 1.5rem', fontSize: '0.9rem' }} // Slight override for header sizing
                     >
                         Contact Us
                     </button>
 
                     <button
                         onClick={toggleTheme}
-                        style={{
-                            background: 'transparent',
-                            border: '1px solid var(--color-nav-border)', // Use variable border
-                            color: 'var(--color-primary)', // Use variable color
-                            width: '40px',
-                            height: '40px',
-                            borderRadius: '50%',
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            cursor: 'pointer',
-                            transition: 'all 0.3s ease'
-                        }}
+                        className="theme-toggle-desktop"
                         aria-label="Toggle Theme"
                     >
                         {theme === 'dark' ? <FaSun size={18} /> : <FaMoon size={18} />}
                     </button>
-
-                    <button
-                        className="mobile-menu-btn"
-                        onClick={toggleMobileMenu}
-                        aria-label="Toggle menu"
-                    >
-                        {mobileMenuOpen ? '✕' : '☰'}
-                    </button>
                 </div>
+
+                <button
+                    className="mobile-menu-btn"
+                    onClick={toggleMobileMenu}
+                    aria-label="Toggle menu"
+                >
+                    {mobileMenuOpen ? '✕' : '☰'}
+                </button>
             </div>
         </header>
     );

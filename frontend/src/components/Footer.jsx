@@ -10,7 +10,11 @@ const Footer = () => {
             <div className="footer-content">
                 <div className="footer-about">
                     <div className="logo" style={{ marginBottom: '1rem' }}>
-                        <div className="logo-icon">{companyInfo.shortName}</div>
+                        <img
+                            src={companyInfo.logo}
+                            alt={companyInfo.name}
+                            style={{ height: '40px', width: 'auto', objectFit: 'contain' }}
+                        />
                         <span>{companyInfo.name}</span>
                     </div>
                     <p>
