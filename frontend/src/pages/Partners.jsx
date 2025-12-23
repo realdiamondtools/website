@@ -5,7 +5,7 @@ import { partnersPage } from '../data/content';
 const Partners = () => {
     return (
         <>
-            <section className="hero" style={{ height: '60vh', marginTop: '80px' }}>
+            <section className="hero-small">
                 <div className="hero-bg"></div>
                 <div className="hero-overlay"></div>
                 <div className="hero-content">
